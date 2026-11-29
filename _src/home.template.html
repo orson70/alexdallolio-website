@@ -301,7 +301,7 @@ function go(i) {
   const fw = frames[0].getBoundingClientRect().width, gap = 28;
   strip.style.paddingLeft = ((innerWidth - fw) / 2) + 'px';
   strip.style.transform = `translateX(${-cur * (fw + (innerWidth < 760 ? 16 : gap))}px)`;
-  frames.forEach((f, j) => f.style.setProperty('--c', j <= cur ? 1 : 0));
+  frames.forEach((f, j) => { f.style.setProperty('--c', j <= cur ? 1 : 0); f.classList.toggle('acceso', j === cur); });
   cnt.textContent = `${pad(cur + 1)} / ${pad(frames.length)}`;
 }
 document.getElementById('prev').onclick = () => { go(cur - 1); hold(); };

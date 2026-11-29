@@ -139,3 +139,47 @@ html[data-luce] .facts p{font-family:'Bodoni Moda',Didot,serif;font-weight:400;l
 html[data-luce] .brand{gap:10px}
 html[data-luce] .vivo .brand-n,html.vivo[data-luce] .brand-n,html[data-luce] .brand-n{font-family:'Montserrat',Helvetica,Arial,sans-serif;font-weight:400;letter-spacing:.42em;margin-right:-.42em;font-size:12.5px}
 @media (min-width:1000px){html[data-luce] .brand svg{width:215px}html[data-luce] .vivo .brand-n,html.vivo[data-luce] .brand-n,html[data-luce] .brand-n{font-size:14px}}
+
+/* ===== TELEFONO (29/11/2026): una fascia sottile, menu a tendina a tutto schermo ===== */
+.m-btn,#mnav .m-voci,#mnav .m-brand{display:none}
+@media (max-width:768px){
+  /* pagine interne */
+  body>nav:not(.doors){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;padding:0 16px!important;height:54px;box-sizing:border-box}
+  body>nav:not(.doors) .logo .brand svg{width:92px}
+  body>nav:not(.doors) .logo .brand-n{font-size:9.5px;letter-spacing:.3em;margin-right:-.3em}
+  body>nav:not(.doors) ul{display:none!important}
+  body>nav:not(.doors) .lang-switcher{margin-left:auto!important}
+  body>nav:not(.doors) .lang-btn:not(.active){display:inline-block}
+  body>nav:not(.doors) .lang-btn.active{display:none}
+  /* home */
+  #mnav{height:54px;box-sizing:border-box;padding:0 16px!important;align-items:center;flex-wrap:nowrap!important}
+  #mnav>a{display:none}
+  #mnav .m-brand{display:block;margin-right:auto;color:var(--fg,#EEE9DF);font-size:10px;letter-spacing:.3em;text-transform:lowercase}
+  .lng{top:17px!important;right:112px!important;border:0!important;padding:3px 4px!important;mix-blend-mode:normal!important;font-size:11px}
+  .end .mail{font-size:15px!important;letter-spacing:.02em!important;word-break:break-all}
+  /* il bottone */
+  .m-btn{all:unset;display:inline-flex;align-items:center;cursor:pointer;font-family:Montserrat,Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:lowercase;color:inherit;padding:10px 0 10px 6px}
+  .m-btn i{display:inline-block;width:18px;height:7px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;margin-left:8px;vertical-align:middle;transition:transform .3s}
+  #mnav .m-btn{position:fixed;right:16px;top:8px;z-index:60;color:#EEE9DF}
+  body>nav:not(.doors) .m-btn{color:var(--white)}
+  /* aperto: le voci a tutto schermo, grandi, in Bodoni */
+  html.m-aperto,html.m-aperto body{overflow:hidden}
+  html.m-aperto body>nav:not(.doors),html.m-aperto #mnav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;filter:none!important;background:#0e0b0a!important}
+  html.m-aperto body>nav:not(.doors) ul,html.m-aperto #mnav .m-voci{display:flex!important;flex-direction:column!important;justify-content:center;align-items:flex-start;gap:18px!important;position:fixed;left:0;right:0;top:54px;bottom:0;margin:0;padding:0 28px 12vh;background:rgba(14,11,10,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:59;overflow:auto}
+  html.m-aperto body>nav:not(.doors) ul a,html.m-aperto #mnav .m-voci a{display:block!important;font-family:'Bodoni Moda',Didot,serif!important;font-size:clamp(30px,9vw,40px)!important;font-weight:500!important;letter-spacing:-.01em!important;text-transform:none!important;line-height:1.1;color:var(--white,#EEE9DF)!important;opacity:1!important}
+  html.m-aperto .m-btn i{transform:scaleY(0)}
+  #mnav .m-voci{display:none}
+  /* pagina dei film: la barra dei filtri sotto la fascia, su una riga sola che scorre */
+  .page-header{padding-top:88px!important}
+  .filter-bar{top:54px!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding:10px 16px!important}
+  .filter-bar::-webkit-scrollbar{display:none}
+  .filter-btn{flex:0 0 auto;white-space:nowrap}
+  /* moviola: didascalia sotto il fotogramma, su due righe, senza invadere i vicini */
+  .page-hero h1 br,.page-header h1 br{display:none}
+  .frame .cap{flex-direction:column;gap:4px;margin-top:12px}
+  .frame .cap span{align-self:start;font-size:10px}
+}
+/* telefono: niente mouse, quindi l'immagine prende il colore vero quando arriva al centro dello schermo */
+@media (hover:none){
+  html[data-luce] .acceso img,html[data-luce] .acceso video,html[data-luce] .film.acceso button,html[data-luce] .frame.acceso img{filter:none}
+}

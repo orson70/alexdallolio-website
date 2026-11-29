@@ -31,6 +31,27 @@
     })(el);
     el.setAttribute('aria-label', el.textContent); el.classList.add('sp');
   }
+
+  // telefono: menu a tendina (pagine interne: nav > ul; home: #mnav)
+  (function(){
+    var it=(root.lang||'').indexOf('it')===0, nav=d.querySelector('body>nav:not(.doors)'), ul=nav&&nav.querySelector('ul'), home=d.getElementById('mnav');
+    var box=home||nav; if(!box||(!ul&&!home)) return;
+    var b=d.createElement('button'); b.type='button'; b.className='m-btn'; b.setAttribute('aria-expanded','false');
+    function scrivi(o){b.innerHTML=(o?(it?'chiudi':'close'):'menu')+'<i></i>';b.setAttribute('aria-expanded',o?'true':'false');}
+    scrivi(false);
+    if(home){
+      var v=d.createElement('div'); v.className='m-voci';
+      [].slice.call(home.querySelectorAll(':scope>a')).forEach(function(a){v.appendChild(a.cloneNode(true));});
+      var m=d.createElement('a'); m.className='m-brand'; m.href='#'; m.textContent='alexdallolio';
+      m.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'});});
+      home.prepend(m); home.appendChild(v); home.appendChild(b); ul=v;
+    } else { var ls=nav.querySelector('.lang-switcher'); nav.insertBefore(b, ls?ls.nextSibling:null); }
+    function chiudi(){root.classList.remove('m-aperto');scrivi(false);}
+    b.addEventListener('click',function(){var o=!root.classList.contains('m-aperto');root.classList.toggle('m-aperto',o);scrivi(o);});
+    ul.addEventListener('click',function(e){if(e.target.closest('a'))chiudi();});
+    d.addEventListener('keydown',function(e){if(e.key==='Escape')chiudi();});
+    addEventListener('resize',function(){if(innerWidth>768)chiudi();});
+  })();
   var titoli = d.querySelectorAll('.open .h1, main section h2, section.cta2 h2, .who h2, .ig-head h2, .page-hero h1');
   titoli.forEach(spezza);
 
@@ -39,6 +60,9 @@
   if (!matchMedia('(hover:hover)').matches && 'IntersectionObserver' in window) {
     var ioS=new IntersectionObserver(function(v){v.forEach(function(e){e.target.classList.toggle('acceso',e.isIntersecting);});},{rootMargin:'-40% 0px -40% 0px'});
     d.querySelectorAll('.st').forEach(function(e){ioS.observe(e);});
+    var ioC=new IntersectionObserver(function(v){v.forEach(function(e){e.target.classList.toggle('acceso',e.isIntersecting);});},{rootMargin:'-30% 0px -30% 0px'});
+    var colora=function(){d.querySelectorAll('.film,.ig-item,.sr-box,.video-card,.reel li').forEach(function(e){if(!e.dataset.oc){e.dataset.oc=1;ioC.observe(e);}});};
+    colora(); setTimeout(colora,2500);
   }
   // la stanza COMMERCIAL: nella pagina dei film mostra solo gli spot
   if (location.hash==='#commercial' && d.querySelector('.video-card')) {
