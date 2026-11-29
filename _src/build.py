@@ -262,7 +262,7 @@ def page_og_image(d: dict) -> str:
         if sec[0] == "reels":
             r = load_reels()
             if r:
-                return f"{SITE}/aifilms/{r[0]['code']}.jpg"
+                return f"{SITE}/aifilms/{r[0].get('poster', r[0].get('file', r[0]['code']))}.jpg"
     return SITE + "/og-" + d.get("_lang", "en") + ".jpg"
 
 
@@ -299,11 +299,11 @@ def render_landing(key: str, lang: str) -> str:
                 short = cap if len(cap) < 90 else cap[:88].rsplit(" ", 1)[0] + "…"
                 tiles.append(
                     f'<figure class="reel"><button type="button" data-ig="{r["code"]}" aria-label="{short}" '
-                    f'style="aspect-ratio:{r["w"]}/{r["h"]}"><video src="/aifilms/{r["code"]}.mp4" '
-                    f'poster="/aifilms/{r["code"]}.jpg" muted loop playsinline preload="none"></video></button>'
+                    f'style="aspect-ratio:{r["w"]}/{r["h"]}"><video src="/aifilms/{r.get("file", r["code"])}.mp4" '
+                    f'poster="/aifilms/{r.get("poster", r.get("file", r["code"]))}.jpg" muted loop playsinline preload="none"></video></button>'
                     f'<figcaption>{short}<time datetime="{r["date"]}">{r["date"][8:10]}.{r["date"][5:7]}.{r["date"][:4]}</time></figcaption></figure>')
                 videos.append({"@type": "VideoObject", "name": short, "description": cap + ". Alex Dallolio, AI film.",
-                               "thumbnailUrl": f'{SITE}/aifilms/{r["code"]}.jpg', "contentUrl": f'{SITE}/aifilms/{r["code"]}.mp4',
+                               "thumbnailUrl": f'{SITE}/aifilms/{r.get("poster", r.get("file", r["code"]))}.jpg', "contentUrl": f'{SITE}/aifilms/{r.get("file", r["code"])}.mp4',
                                "uploadDate": r["date"] + "T12:00:00Z", "duration": f'PT{int(round(r["duration"]))}S'})
             secs.append(f'<section><div class="prose">{h2}</div><div class="reels">' + "".join(tiles) + "</div></section>")
         elif kind == "faq":

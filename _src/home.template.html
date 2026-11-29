@@ -359,7 +359,7 @@ fetch('/aifilms/reels.json').then(r => r.json()).then(reels => {
     const short = cap.length < 80 ? cap : cap.slice(0, 78).replace(/\s\S*$/, '') + '…';
     const d = document.createElement('div');
     d.className = 'ig-item';
-    d.innerHTML = `<button type="button" aria-label="${short}"><video src="/aifilms/${r.code}.mp4" poster="/aifilms/${r.code}.jpg" muted loop playsinline preload="none"></video></button><p>${short}<time class="mono">${r.date.slice(8,10)}.${r.date.slice(5,7)}.${r.date.slice(0,4)}</time></p>`;
+    d.innerHTML = `<button type="button" aria-label="${short}"><video src="/aifilms/${r.file||r.code}.mp4" poster="/aifilms/${r.poster||r.file||r.code}.jpg"${r.w>r.h?' style="object-fit:contain;background:#000"':''} muted loop playsinline preload="none"></video></button><p>${short}<time class="mono">${r.date.slice(8,10)}.${r.date.slice(5,7)}.${r.date.slice(0,4)}</time></p>`;
     d.querySelector('button').onclick = () => {
       let lb = document.getElementById('ig-lb');
       if (!lb) {
