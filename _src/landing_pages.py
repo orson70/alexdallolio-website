@@ -293,7 +293,6 @@ PAGES = {
 """),
                 ("films", "Altri lavori con l'AI", [
                     {"yt": FILA_FBOX, "t": "FILA F-Box", "s": "Installazione AI · Salone del Mobile 2023"},
-                    {"yt": AI_WAKEUP, "t": "Wake Up!", "s": "AI & Concept"},
                     {"yt": AI_IAP, "t": "Influencer IAP", "s": "AI & Concept"},
                     {"yt": AI_DELLALA, "t": "Atomic Dream Dance", "s": "Dell Ala · Videoclip AI"},
                 ]),
@@ -335,7 +334,6 @@ PAGES = {
 """),
                 ("films", "More AI work", [
                     {"yt": FILA_FBOX, "t": "FILA F-Box", "s": "AI installation · Salone del Mobile 2023"},
-                    {"yt": AI_WAKEUP, "t": "Wake Up!", "s": "AI & Concept"},
                     {"yt": AI_IAP, "t": "Influencer IAP", "s": "AI & Concept"},
                     {"yt": AI_DELLALA, "t": "Atomic Dream Dance", "s": "Dell Ala · AI music video"},
                 ]),
