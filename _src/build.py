@@ -40,16 +40,16 @@ PAGES = {
         "en": {
             "path": "/videos.html",
             "title": "All films: Alex Dallolio | Corporate, Fashion and AI Films",
-            "description": "29 films directed by Alex Dallolio for Webuild, Prada, FILA, Canali, Luisa Spagnoli and more: corporate, fashion, documentary and AI-driven cinematic work.",
+            "description": "30 films directed by Alex Dallolio for Webuild, Prada, FILA, Canali, Luisa Spagnoli and more: corporate, fashion, documentary and AI-driven cinematic work.",
             "og_title": "All films: Alex Dallolio",
             "og_description": "30 brand films directed by Alex Dallolio for Webuild, Prada, FILA, Canali, Luisa Spagnoli and more.",
         },
         "it": {
             "path": "/it/videos.html",
             "title": "Tutti i film: Alex Dallolio | Video aziendali, fashion film e AI",
-            "description": "29 film diretti da Alex Dallolio per Webuild, Prada, FILA, Canali, Luisa Spagnoli e altri: video aziendali, fashion film, documentari e lavori con l'AI generativa.",
+            "description": "30 film diretti da Alex Dallolio per Webuild, Prada, FILA, Canali, Luisa Spagnoli e altri: video aziendali, fashion film, documentari e lavori con l'AI generativa.",
             "og_title": "Tutti i film: Alex Dallolio",
-            "og_description": "29 film diretti da Alex Dallolio per Webuild, Prada, FILA, Canali, Luisa Spagnoli e altri.",
+            "og_description": "30 film diretti da Alex Dallolio per Webuild, Prada, FILA, Canali, Luisa Spagnoli e altri.",
         },
     },
 }

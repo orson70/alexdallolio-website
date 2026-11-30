@@ -16,7 +16,7 @@ W_GERD_TEASER = "03Y4JbKL5F0"
 TETRA = "588LDT1c3zs"
 CALIDA = "fAwmTQlsNTs"
 FILA_FBOX = "zJ28dM8DRYo"
-AI_WAKEUP = "r0N34NuRFZc"
+AI_WAKEUP = "YpMF3Nbi2uE"
 AI_IAP = "pbjb2oghBaE"
 AI_DELLALA = "B4Rv_BOayx8"
 SHOWREEL = "N7Ta9EZstzA"
@@ -293,6 +293,7 @@ PAGES = {
 """),
                 ("films", "Altri lavori con l'AI", [
                     {"yt": FILA_FBOX, "t": "FILA F-Box", "s": "Installazione AI · Salone del Mobile 2023"},
+                    {"yt": AI_WAKEUP, "t": "Wake Up", "s": "AI & Concept"},
                     {"yt": AI_IAP, "t": "Influencer IAP", "s": "AI & Concept"},
                     {"yt": AI_DELLALA, "t": "Atomic Dream Dance", "s": "Dell Ala · Videoclip AI"},
                 ]),
@@ -334,6 +335,7 @@ PAGES = {
 """),
                 ("films", "More AI work", [
                     {"yt": FILA_FBOX, "t": "FILA F-Box", "s": "AI installation · Salone del Mobile 2023"},
+                    {"yt": AI_WAKEUP, "t": "Wake Up", "s": "AI & Concept"},
                     {"yt": AI_IAP, "t": "Influencer IAP", "s": "AI & Concept"},
                     {"yt": AI_DELLALA, "t": "Atomic Dream Dance", "s": "Dell Ala · AI music video"},
                 ]),
