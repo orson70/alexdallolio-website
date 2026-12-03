@@ -138,6 +138,8 @@ a:hover .brand,.brand:hover{--brand:#d8cdbd}
 .ig-head .l a:hover{color:var(--sig);border-color:var(--sig)}
 .ig-row{display:flex;gap:14px;overflow-x:auto;padding:0 24px;scroll-padding:0 24px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .ig-row::-webkit-scrollbar{display:none}
+.ig-more{display:table;margin:28px auto 0;padding:14px 22px;border:1px solid rgba(236,235,231,.35);border-radius:40px}
+.ig-more:hover{color:var(--sig);border-color:var(--sig)}
 .ig-item{flex:0 0 clamp(200px,19vw,300px);scroll-snap-align:start}
 .ig-item button{all:unset;cursor:pointer;display:block;width:100%;aspect-ratio:9/16;background:#111;overflow:hidden;position:relative}
 .ig-item video{width:100%;height:100%;object-fit:cover;display:block}
@@ -375,6 +377,13 @@ fetch('/aifilms/reels.json').then(r => r.json()).then(reels => {
     };
     row.appendChild(d);
   });
+  const all = document.querySelector('.ig-head .l a');
+  if (all && reels.length > 8) {
+    const more = document.createElement('a');
+    more.className = 'ig-more mono'; more.href = all.getAttribute('href');
+    more.textContent = (document.documentElement.lang === 'it' ? 'Vedi tutti i ' + reels.length + ' film' : 'See all ' + reels.length + ' films') + ' →';
+    row.after(more);
+  }
   const saveData = navigator.connection && navigator.connection.saveData;
   const one = matchMedia('(pointer: coarse)').matches;
   const io = new IntersectionObserver(es => es.forEach(e => {
