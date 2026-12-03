@@ -222,7 +222,10 @@ def case_html(case: dict, number: int, lang="it") -> str:
     """Caso verticale della selezione AI; usa lo stesso player YouTube delle landing."""
     title = html.escape(case["titolo"])
     sub = html.escape(case["sotto"])
-    if case["yt"]:
+    if case.get("file"):  # film ospitato sul sito
+        video = (f'<video controls playsinline preload="none" poster="{case["poster"]}" src="{case["file"]}" '
+                 f'aria-label="{title}" style="width:100%;height:auto;display:block;background:#000"></video>')
+    elif case["yt"]:
         video = (f'<div class="film"><button type="button" data-yt="{case["yt"]}" aria-label="{title}" '
                  f'style="background-image:url(https://i.ytimg.com/vi/{case["yt"]}/hqdefault.jpg)"></button></div>')
     elif case.get("vimeo"):
@@ -240,7 +243,9 @@ def case_html(case: dict, number: int, lang="it") -> str:
         return (f'<article class="case"><header class="case-head"><span class="case-number">{number:02d}</span>'
                 f'<h2>{title}</h2><p class="case-sub">{sub}</p></header>'
                 f'<div class="case-video">{video}</div><div class="case-copy" style="display:block;max-width:46rem">'
-                f'<p style="font-size:1.12rem;line-height:1.75">{html.escape(case["testo"])}</p></div></article>')
+                f'<p style="font-size:1.12rem;line-height:1.75">{html.escape(case["testo"])}</p>'
+                + (f'<p style="font-size:1.02rem;line-height:1.75;margin-top:1rem;opacity:.75">{html.escape(case["come"])}</p>' if case.get("come") else "")
+                + '</div></article>')
     blocks = "".join(
         f'<div><h3>{label}</h3><p>{html.escape(case[key])}</p></div>'
         for label, key in [((("The brief", "The problem", "The solution") if lang == "en" else ("Il brief", "Il problema", "La soluzione"))[i], k) for i, k in enumerate(("brief", "problema", "soluzione"))])
@@ -521,7 +526,7 @@ BRAND = '<span class="brand" aria-label="Alex Dallolio"><svg viewBox="0 0 764 12
 
 # Ogni pagina ha la sua luce, dentro lo stesso mondo: notte (inchiostro) o carta
 THEME = {"videos": "notte", "aifilms": "notte", "ai": "notte", "webuild": "notte",
-         "archive": "carta", "fashion": "carta", "fila": "carta", "selezione_ai": "carta", "a_modo_mio": "notte"}
+         "archive": "carta", "fashion": "carta", "fila": "carta", "selezione_ai": "carta", "a_modo_mio": "notte", "produzioni_ai": "notte"}
 
 
 def restyle(src: str, lang: str, key: str = "") -> str:
