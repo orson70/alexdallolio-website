@@ -65,7 +65,8 @@ PAIRS = [
     ("'Troppi invii ravvicinati. Riprova tra un minuto.'", "'Too many messages in a row. Try again in a minute.'"),
     ("'Controlla i campi: serve un testo di almeno tre lettere e un\\'email valida.'", "'Check the fields: write at least three letters and a valid email.'"),
     ("msg.innerHTML = 'Non è partito. Riprova, oppure scrivimi a <a", "msg.innerHTML = 'It did not go through. Try again, or write to me at <a"),
-    ("· clic per l'audio</span>", "· click for sound</span>"),
+    ("\"tocca per l'audio\" : \"clic per l'audio\"", "\"tap for sound\" : \"click for sound\""),
+    ("btn.textContent = '♪ Suono: sì'; btn.setAttribute", "btn.textContent = '♪ Sound: on'; btn.setAttribute"),
     ("lb.innerHTML = '<button type=\"button\" aria-label=\"Chiudi\">×</button>", "lb.innerHTML = '<button type=\"button\" aria-label=\"Close\">×</button>"),
     ('<script type="module" src="foglio3d.js"></script>', '<script type="module" src="/stanza/foglio3d.js"></script>'),
 ]

@@ -110,6 +110,7 @@ body.gl .sheet .writing{max-height:100%;overflow:hidden}
 body.gl .sheet>canvas.paper,body.gl .sheet .writing,body.gl .sheet::after{opacity:0}
 body.gl .sheet .hint{bottom:-46px;color:var(--dim)}
 body.gl .sheet .done{color:var(--fg);border-color:var(--fg)}
+body.gl #cube{display:none}  /* al posto del cubo disegnato c'è la stanza vera */
 body.gl .offer-line{margin-top:58px}
 /* inviti e pannelli */
 .acts .primary{color:#000!important;background:var(--sig);border:0!important;padding:10px 16px!important;font-weight:500}
@@ -146,7 +147,8 @@ body.gl .offer-line{margin-top:58px}
 .g-touch{display:none}
 @media (pointer:coarse){.g-touch{display:inline}.g-mouse{display:none}}
 .back{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-@media (max-width:600px){.answer{padding-top:52px}.back{position:static;align-self:flex-start;margin-bottom:4px}.answer .film{height:min(46vh,420px)}.gesture-hint{bottom:auto;top:64px}.top{flex-wrap:wrap;gap:8px}}
+@media (min-width:601px){.back{top:92px}.answer .film{height:min(50vh,560px)}}
+@media (max-width:600px){.answer{padding-top:84px}.back{position:static;align-self:flex-start;margin-bottom:4px}.answer .film{height:min(46vh,420px)}.gesture-hint{bottom:auto;top:64px}.top{flex-wrap:wrap;gap:8px}}
 .sheet .hint{transition:opacity .3s}
 /* telefono: foglio verticale, come una pagina di quaderno */
 @media (max-width:600px){
@@ -182,6 +184,32 @@ body.kb.gl .sheet .hint{bottom:-40px}
 .gesture-hint{animation:gh 1.2s ease 7s forwards}
 @keyframes gh{to{opacity:0}}
 .doors span{display:none}
+/* schermi bassi e telefono di traverso */
+@media (max-height:700px),(max-width:360px){.gesture-hint{display:none}}
+.sheet.scritto .hint .g-mouse,.sheet.scritto .hint .g-touch{display:none}
+@media (max-width:360px){
+  .top{flex-wrap:nowrap}
+  .brand svg{width:84px}
+  html[data-luce] .brand-n,.brand-n{font-size:8.5px;letter-spacing:.2em;margin-right:-.2em}
+  .top #vu{display:none}
+  #snd,.lngs{font-size:9px;padding:4px 6px}
+  .prompt{font-size:18px}
+  body.gl:not(.kb) .sheet,body:not(.kb) .sheet{height:34vh}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .doors{display:none}
+  .brand svg{width:120px}
+  body:not(.kb) .stage{justify-content:flex-start;padding:52px 16px 6px}
+  body:not(.kb) .prompt{font-size:18px;margin-bottom:10px}
+  body:not(.kb) .sheet,body.gl:not(.kb) .sheet{width:min(440px,60vw);height:38vh;min-height:0;padding:14px 24px 14px}
+  body:not(.kb) .writing{font-size:22px;line-height:30px}
+  body:not(.kb) .sheet .hint,body.gl:not(.kb) .sheet .hint{bottom:-36px}
+  body:not(.kb) .offer-line,body.gl:not(.kb) .offer-line{margin-top:42px;font-size:11px}
+  body:not(.kb) .offer-line button{margin-top:0;padding:6px 10px}
+  .answer{padding-top:60px;justify-content:flex-start}
+  .back{position:static;align-self:flex-start}
+  .answer .film{height:62vh}
+}
 .doors a{background:none;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--dim);padding:6px 8px}
 </style>
 <script>(function(){var L=['rosso','blu','giallo','arancio'],p=null;try{p=localStorage.getItem('luce')}catch(e){}var c=L.filter(function(x){return x!==p});var s=c[Math.floor(Math.random()*c.length)];document.documentElement.setAttribute('data-luce',s);try{localStorage.setItem('luce',s)}catch(e){}})();</script>
@@ -309,8 +337,9 @@ const SOUND = (() => {
     master.gain.setValueAtTime(master.gain.value, ac.currentTime);
     master.gain.linearRampToValueAtTime(v ? .9 : 0, ac.currentTime + (v ? .8 : .3));
   }
-  btn.addEventListener('click', () => set(!on));
+  btn.addEventListener('click', () => { if (!ac && want) { want = false; return set(false); } set(!on); });
   let want = true; try { want = localStorage.getItem('stanza-suono') !== '0'; } catch (e) {}
+  if (want) { btn.textContent = '♪ Sound: on'; btn.setAttribute('aria-pressed', true); }
   const first = e => {
     removeEventListener('pointerdown', first); removeEventListener('keydown', first);
     if (want && !(e.target && e.target.id === 'snd')) set(true);
@@ -573,6 +602,7 @@ function frame() {
   const base = Math.min(W, H) * .34 * cube.scale * cube.zoom;
   const ax = cube.ax + my * .9, ay = cube.ay + mx * 1.2;
   moveSheet();
+  if (document.body.classList.contains('gl')) { requestAnimationFrame(frame); return; }
   cx.lineWidth = 1;
   drawCube(base * 1.18, .18, ax - .06, ay - .09, cube.open);   // eco
   drawCube(base, .9, ax, ay, cube.open);                        // il cubo
@@ -607,6 +637,7 @@ function render(prev, next) {
     }
   }
   done.classList.toggle('on', next.trim().length > 2);
+  sheet.classList.toggle('scritto', next.length > 0);
 }
 const countEl = document.getElementById('count');
 // tastiera del telefono: il foglio si adatta allo spazio visibile
@@ -688,7 +719,7 @@ function finish() {
   film.innerHTML = `<video src="/aifilms/${r.code}.mp4" poster="/aifilms/${r.code}.jpg" autoplay muted loop playsinline></video>`;
   film.onclick = () => openIG(r.code);
   film.style.cursor = 'pointer';
-  document.getElementById('cap').innerHTML = `${(r.caption || 'AI film').replace(/</g, '&lt;')} <span>· ${r.date.slice(8,10)}.${r.date.slice(5,7)}.${r.date.slice(0,4)} · click for sound</span>`;
+  document.getElementById('cap').innerHTML = `${(r.caption || 'AI film').replace(/</g, '&lt;')} <span>· ${r.date.slice(8,10)}.${r.date.slice(5,7)}.${r.date.slice(0,4)} · ${matchMedia('(pointer: coarse)').matches ? "tap for sound" : "click for sound"}</span>`;
   setTimeout(() => document.getElementById('answer').classList.add('on'), 500);
 }
 done.addEventListener('click', finish);

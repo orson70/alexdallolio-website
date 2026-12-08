@@ -180,10 +180,13 @@ import home_texts  # noqa: E402,F401
 # Didascalie del Taccuino: vengono da Instagram così come sono; qui si correggono i refusi
 # solo sul sito (il sync le riscrive, questa lista le ripulisce a ogni build)
 CAPTION_FIX = [
+    (r"\bfake borne\b", "fake birth"), (r"\bfake Kick\b", "fake kick"), (r"M, Look like", "M, look like"),
     (r"\bforniture\b", "furniture"), (r"\bcastel\b", "castle"), (r"\bawaking\b", "awakening"),
     (r"video extract Dell ala music video\s*,\s*realized 2024", "from the Dell Ala music video, 2024"),
     (r"\s+,", ","), (r",(?=\S)", ", "), (r",\s*,", ","), (r"\bfake beach fake\b", "fake beach, fake"),
     (r"\bfake studio fake\b", "fake studio, fake"), (r"\bFake Location Fashion series 2\b", "Fake Location. Fashion series 2"),
+    # sul sito non si nominano gli strumenti
+    (r"\.?\s*Made with Minimax H3 and Anthropic Claude\.?", ""), (r"I told Claude about it\. That conversation", "Telling it"),
 ]
 
 
@@ -240,7 +243,7 @@ def case_html(case: dict, number: int, lang="it") -> str:
     else:
         video = '<div class="case-placeholder">Video da inserire</div>'
     if case.get("testo"):  # "A modo mio": un solo racconto, senza etichette
-        return (f'<article class="case"><header class="case-head"><span class="case-number">{number:02d}</span>'
+        return (f'<article class="case" id="{case_id(case["titolo"])}"><header class="case-head"><span class="case-number">{number:02d}</span>'
                 f'<h2>{title}</h2><p class="case-sub">{sub}</p></header>'
                 f'<div class="case-video">{video}</div><div class="case-copy" style="display:block;max-width:46rem">'
                 f'<p style="font-size:1.12rem;line-height:1.75">{html.escape(case["testo"])}</p>'
@@ -252,9 +255,28 @@ def case_html(case: dict, number: int, lang="it") -> str:
     agency = (f'<p style="margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:1.05rem">'
               f'<strong style="color:var(--accent)">{"What you can pitch." if lang == "en" else "Cosa puoi proporre tu."}</strong> {html.escape(case["agenzia"])}</p>'
               if case.get("agenzia") else "")
-    return (f'<article class="case"><header class="case-head"><span class="case-number">{number:02d}</span>'
+    return (f'<article class="case" id="{case_id(case["titolo"])}"><header class="case-head"><span class="case-number">{number:02d}</span>'
             f'<h2>{title}</h2><p class="case-sub">{sub}</p></header>'
             f'<div class="case-video">{video}</div><div class="case-copy">{blocks}</div>{agency}</article>')
+
+
+def case_id(title: str) -> str:
+    return "f-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def home_amodo(lang: str) -> str:
+    """Il menu grande di "A modo mio" in home: stessi film e stesse domande della pagina."""
+    page = LP.PAGES["a_modo_mio"][lang]
+    cases = next(s for s in page["sections"] if s[0] == "cases")[2]
+    tiles = []
+    for n, c in enumerate(cases, 1):
+        img = c.get("poster") or (f'https://i.ytimg.com/vi/{c["yt"]}/hqdefault.jpg' if c.get("yt") else "/girato/a1.jpg")
+        tiles.append(f'<li><a href="{page["path"]}#{case_id(c["titolo"])}"><img src="{img}" alt="" loading="lazy">'
+                     f'<span class="am-n">{n:02d}</span><b>{html.escape(c["titolo"])}</b>'
+                     f'<span class="am-q">{html.escape(c["testo"])}</span></a></li>')
+    sub, vai = (("Cercare il peso.", "Entra in A modo mio") if lang == "it" else ("Looking for weight.", "Enter My way"))
+    return (f'<section class="amodo" id="a-modo-mio"><h2>{MODO[lang]}.</h2><p class="am-s">{sub}</p>'
+            f'<ol>{"".join(tiles)}</ol><p class="am-all"><a href="{page["path"]}">{vai} →</a></p></section>')
 
 
 def page_og_image(d: dict) -> str:
@@ -487,7 +509,7 @@ def render_home_new(lang: str, base: str, robots: str) -> str:
         "lang": lang, "title": e(t["title"]), "description": e(t["description"]), "robots": robots,
         "canonical": url, "hreflang": hreflang, "og_title": e(t["og_title"]), "og_description": e(t["og_description"]),
         "og_locale": "it_IT" if lang == "it" else "en_US", "jsonld": jsonld,
-        "nav1": t["nav"][0], "nav_emotional": f'<a href="{LP.PAGES["a_modo_mio"][lang]["path"]}">{MODO[lang]}</a>', "corridoio": CORRIDOIO[lang], "nav2": t["nav"][1], "nav3": t["nav"][2],
+        "nav1": t["nav"][0], "nav_emotional": f'<a href="{LP.PAGES["a_modo_mio"][lang]["path"]}">{MODO[lang]}</a>', "corridoio": CORRIDOIO[lang], "amodo": home_amodo(lang), "nav2": t["nav"][1], "nav3": t["nav"][2],
         "nav_all": "Tutti i film" if lang == "it" else "All films", "nav_all_href": PAGES["videos"][lang]["path"],
         "nav_room": "Stanza" if lang == "it" else "Room", "home_href": "/it/" if lang == "it" else "/", "room_href": "/stanza/" if lang == "it" else "/room/",
         "h1": t["h1"], "sub": t["sub"], "role": t["role"], "scroll": t["scroll"],

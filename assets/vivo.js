@@ -53,7 +53,9 @@
     addEventListener('resize',function(){if(innerWidth>768)chiudi();});
   })();
   var titoli = d.querySelectorAll('.open .h1, main section h2, section.cta2 h2, .who h2, .ig-head h2, .page-hero h1');
-  titoli.forEach(spezza);
+  // telefono: il titolo di apertura resta intero, si legge subito
+  var stretto = matchMedia('(max-width:768px)').matches;
+  titoli.forEach(function(el){ if(!(stretto && el.matches('.open .h1'))) spezza(el); });
 
 
   // il corridoio: su telefono le stanze si accendono una alla volta mentre scorri

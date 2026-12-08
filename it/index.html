@@ -108,6 +108,29 @@ section.who p{color:#3d3a36}section.who .cl b{color:var(--ink)}
 .stage::before{content:"";position:absolute;left:clamp(16px,3vw,48px);top:clamp(60px,9vh,100px);width:min(22%,220px);height:clamp(40px,6vw,90px);
   border-left:1.5px solid var(--sig);border-top:1.5px solid var(--sig);pointer-events:none;z-index:5;opacity:.8}
 .facts{max-width:none!important;padding-right:max(24px,calc(100vw - 1100px))}
+.amodo{padding:clamp(70px,11vw,150px) clamp(18px,5vw,70px);scroll-margin-top:60px}
+.amodo h2{font-family:'Bodoni Moda',Didot,serif;font-weight:500;font-size:clamp(46px,9vw,128px);line-height:1;margin:0;text-align:center}
+.amodo .am-s{font-family:'Bodoni Moda',Didot,serif;font-style:italic;color:var(--sig);font-size:clamp(22px,2.6vw,34px);text-align:center;margin:14px 0 clamp(36px,5vw,70px)}
+.amodo ol{list-style:none;margin:0 auto;padding:0;max-width:1280px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(34px,3.5vw,52px) 26px}
+.amodo li a{display:block;color:inherit;text-decoration:none}
+.amodo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;filter:saturate(.85) brightness(.88);transition:filter .5s}
+.amodo a:hover img,.amodo a:focus-visible img{filter:none}
+.amodo .am-n{display:block;color:var(--sig);font-size:12px;letter-spacing:.2em;margin:16px 0 6px}
+.amodo b{display:block;font-family:'Bodoni Moda',Didot,serif;font-weight:500;font-size:clamp(26px,2.3vw,34px);line-height:1.1}
+.amodo a:hover b{color:var(--sig)}
+.amodo .am-q{display:block;color:var(--dim);font-size:16px;line-height:1.55;margin-top:10px}
+.amodo .am-all{text-align:center;margin:clamp(44px,6vw,80px) 0 0}
+.amodo .am-all a{display:inline-block;border:1px solid var(--sig);color:var(--sig);padding:16px 30px;text-decoration:none;letter-spacing:.08em}
+.amodo .am-all a:hover{background:var(--sig);color:var(--bg)}
+@media(max-width:600px){
+.amodo ol{gap:0}
+.amodo li{border-top:1px solid var(--line)}
+.amodo li a{display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto 1fr;column-gap:14px;padding:16px 0;align-items:start}
+.amodo img{grid-column:1;grid-row:1/3;aspect-ratio:1/1}
+.amodo .am-n{display:none}
+.amodo b{grid-column:2;grid-row:1;font-size:22px}
+.amodo .am-q{grid-column:2;grid-row:2;font-size:13.5px;line-height:1.45;margin-top:6px}
+}
 </style>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -294,6 +317,7 @@ a:hover .brand,.brand:hover{--brand:#d8cdbd}
   <div class="foot mono fade d3"><h1 class="role">Alex Dallolio · Regista a Milano · Brand film, documentari, AI</h1><span>Scorri ↓</span></div>
 </header>
 <a class="gioco" href="/it/girato-o-no.html"><span class="gq">Girato <em>o no?</em></span><p class="gt">Sei immagini. Alcune le ho girate, altre non sono mai esistite. Indovina.</p><span class="gv mono">gioca</span></a>
+<section class="amodo" id="a-modo-mio"><h2>A modo mio.</h2><p class="am-s">Cercare il peso.</p><ol><li><a href="/it/a-modo-mio.html#f-blind-trust"><img src="/produzioni/blindtrust.jpg" alt="" loading="lazy"><span class="am-n">01</span><b>Blind Trust</b><span class="am-q">Un film che esiste solo sulla carta si può far vedere a qualcuno?</span></a></li><li><a href="/it/a-modo-mio.html#f-fake-ego-ste"><img src="/aifilms/DfINAfLBD6e_h.jpg" alt="" loading="lazy"><span class="am-n">02</span><b>Fake / Egoïste</b><span class="am-q">È la mia riedizione di Égoïste, lo storico spot di Jean-Paul Goude. Mi è tornato in mente dopo una visita a mia madre in una casa di riposo.</span></a></li><li><a href="/it/a-modo-mio.html#f-wake-up-il-risveglio"><img src="https://i.ytimg.com/vi/YpMF3Nbi2uE/hqdefault.jpg" alt="" loading="lazy"><span class="am-n">03</span><b>Wake Up · Il Risveglio</b><span class="am-q">Una commedia si capisce dai tempi. Come si fanno sentire, prima di girarla?</span></a></li><li><a href="/it/a-modo-mio.html#f-flore"><img src="/produzioni/flore.jpg" alt="" loading="lazy"><span class="am-n">04</span><b>FLORE</b><span class="am-q">Un profumo non si vede. Allora cosa si filma?</span></a></li><li><a href="/it/a-modo-mio.html#f-custodiamo-il-domani"><img src="https://i.ytimg.com/vi/588LDT1c3zs/hqdefault.jpg" alt="" loading="lazy"><span class="am-n">05</span><b>Custodiamo il domani</b><span class="am-q">Casse di legno e cartone. Come si fa a far capire che lì dentro viaggia il lavoro di altri?</span></a></li><li><a href="/it/a-modo-mio.html#f-fila-fw26"><img src="/girato/a1.jpg" alt="" loading="lazy"><span class="am-n">06</span><b>FILA FW26</b><span class="am-q">La collezione chiede più luoghi di quanti un set ne possa dare. E adesso?</span></a></li><li><a href="/it/a-modo-mio.html#f-fila-f-box"><img src="https://i.ytimg.com/vi/zJ28dM8DRYo/hqdefault.jpg" alt="" loading="lazy"><span class="am-n">07</span><b>FILA F-Box</b><span class="am-q">Un logo di cinquant&#x27;anni, per la Design Week. Come si fa a raccontare tante storie con una lettera sola?</span></a></li><li><a href="/it/a-modo-mio.html#f-leonardo"><img src="https://i.ytimg.com/vi/f52oa8DJdXo/hqdefault.jpg" alt="" loading="lazy"><span class="am-n">08</span><b>Leonardo</b><span class="am-q">Il protagonista è morto da cinquecento anni e di lui restano disegni. Cosa si filma?</span></a></li><li><a href="/it/a-modo-mio.html#f-wesearch-2025"><img src="https://i.ytimg.com/vi/pbGWFFmW1Fc/hqdefault.jpg" alt="" loading="lazy"><span class="am-n">09</span><b>WeSearch 2025</b><span class="am-q">Un anno di premi, cantieri e numeri. Come si evita che sembri una slide?</span></a></li></ol><p class="am-all"><a href="/it/a-modo-mio.html">Entra in A modo mio →</a></p></section>
 <section class="corr" aria-label="le stanze"><p class="corr-t">le stanze</p><div class="corr-g"><a class="st st-film" href="/it/webuild-caso-studio.html"><b>Film</b><span>documentari e film lunghi</span></a><a class="st st-commercial" href="/it/videos.html#commercial"><b>Commercial</b><span>spot e campagne</span></a><a class="st st-fashion" href="/it/fashion-film.html"><b>Fashion</b><span>moda e lusso</span></a><a class="st st-corporate" href="/it/video-aziendali-da-archivio.html"><b>Corporate</b><span>film dall'archivio delle aziende</span></a><a class="st st-emotional" href="/it/mestiere.html"><b>Emotional</b><span>aziende storiche, mani, anniversari</span></a><a class="st st-ai" href="/it/a-modo-mio.html"><b>AI</b><span>film, a modo mio</span></a></div></section>
 
 <section class="reel" id="film">
