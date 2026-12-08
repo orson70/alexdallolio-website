@@ -487,7 +487,7 @@ def render_home_new(lang: str, base: str, robots: str) -> str:
         "lang": lang, "title": e(t["title"]), "description": e(t["description"]), "robots": robots,
         "canonical": url, "hreflang": hreflang, "og_title": e(t["og_title"]), "og_description": e(t["og_description"]),
         "og_locale": "it_IT" if lang == "it" else "en_US", "jsonld": jsonld,
-        "nav1": t["nav"][0], "nav_emotional": f'<a href="{EMOTIONAL[lang]}">Emotional</a>' if lang in EMOTIONAL else "", "corridoio": CORRIDOIO[lang], "nav2": t["nav"][1], "nav3": t["nav"][2],
+        "nav1": t["nav"][0], "nav_emotional": f'<a href="{LP.PAGES["a_modo_mio"][lang]["path"]}">{MODO[lang]}</a>' + (f'<a href="{EMOTIONAL[lang]}">Emotional</a>' if lang in EMOTIONAL else ""), "corridoio": CORRIDOIO[lang], "nav2": t["nav"][1], "nav3": t["nav"][2],
         "nav_all": "Tutti i film" if lang == "it" else "All films", "nav_all_href": PAGES["videos"][lang]["path"],
         "nav_room": "Stanza" if lang == "it" else "Room", "home_href": "/it/" if lang == "it" else "/", "room_href": "/stanza/" if lang == "it" else "/room/",
         "h1": t["h1"], "sub": t["sub"], "role": t["role"], "scroll": t["scroll"],
@@ -518,6 +518,7 @@ def noindex(src: str, lang: str, base: str) -> str:
 
 
 NUOVO_FONTS = '<link rel="preload" href="/assets/fonts/montserrat-300.woff2" as="font" type="font/woff2" crossorigin>\n<style>@font-face{font-family:\'Montserrat\';font-style:normal;font-weight:300;font-display:swap;src:url(/assets/fonts/montserrat-300.woff2) format(\'woff2\')}@font-face{font-family:\'Montserrat\';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/montserrat-400.woff2) format(\'woff2\')}@font-face{font-family:\'Montserrat\';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/montserrat-500.woff2) format(\'woff2\')}@font-face{font-family:\'Inter Tight\';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/inter-tight-900.woff2) format(\'woff2\')}</style>'
+MODO = {"it": "A modo mio", "en": "My way"}
 NAV_NUOVO = {"it": ("Film", "Tutti i film", "Taccuino", "Stanza", "Contatti"), "en": ("Films", "All films", "Notebook", "Room", "Contact")}
 
 
@@ -537,6 +538,7 @@ def restyle(src: str, lang: str, key: str = "") -> str:
     a, b, c, r, d = NAV_NUOVO[lang]
     room = "/stanza/" if lang == "it" else "/room/"
     nav_ul = (f'<ul>\n    <li><a href="{home}#film">{a}</a></li>\n'
+              f'    <li><a href="{LP.PAGES["a_modo_mio"][lang]["path"]}">{MODO[lang]}</a></li>\n'
               + (f'    <li><a href="{EMOTIONAL[lang]}">Emotional</a></li>\n' if lang in EMOTIONAL else "")
               + f'    <li><a href="{PAGES["videos"][lang]["path"]}">{b}</a></li>\n'
               f'    <li><a href="{LP.PAGES["aifilms"][lang]["path"]}">{c}</a></li>\n'
