@@ -578,6 +578,7 @@ PAGES = {
                 ("prose", "Seguili su Instagram", """
 <p>Ogni film esce prima su <a href="https://www.instagram.com/alexdallolio_aifilms/" target="_blank" rel="noopener">@alexdallolio_aifilms</a>. Se ti interessa come l'AI può entrare nei film della tua azienda, <a href="/it/video-aziendali-ai.html">qui spiego come lavoro</a>.</p>
 <p><a href="/stanza/">Entra nella stanza →</a> Scrivi un pensiero a mano, ti risponde un film del taccuino.</p>
+<p><a href="/it/fotogrammi.html">Un fotogramma da portare a casa →</a> Stampe e magliette, coming soon.</p>
 """),
             ],
         },
