@@ -270,7 +270,7 @@ PAGES = {
     "ai": {
         "it": {
             "path": "/it/video-aziendali-ai.html",
-            "title": "Video aziendali e brand film con l'AI generativa | Alex Dallolio",
+            "title": "Video aziendali con l'AI generativa, diretti da un regista | Milano",
             "description": "Video aziendali, brand film e fashion film fatti con l'AI generativa e diretti da un regista. Alex Dallolio, Milano.",
             "crumb": "Video con l'AI",
             "label": "AI generativa · Brand film · Fashion film",
@@ -312,8 +312,8 @@ PAGES = {
         },
         "en": {
             "path": "/ai-brand-films.html",
-            "title": "AI Brand Films and Corporate Videos, Directed | Alex Dallolio",
-            "description": "Corporate videos, brand films and fashion films made with generative AI and directed by a filmmaker. Alex Dallolio, Milan: FILA, AI reel, experimental work.",
+            "title": "AI Brand Film Production in Milan, Directed by a Filmmaker | Alex Dallolio",
+            "description": "A scene you can't shoot? AI brand films and corporate videos with a director behind every frame. Alex Dallolio, Milan: FILA, Webuild, Transpack.",
             "crumb": "AI brand films",
             "label": "Generative AI · Brand films · Fashion films",
             "h1": "AI films,<br>but <em>directed.</em>",
@@ -446,8 +446,8 @@ PAGES = {
         },
         "en": {
             "path": "/fila-fashion-films.html",
-            "title": "FILA FW26 Fashion Films, on Set and with AI | Alex Dallolio",
-            "description": "Five fashion films for FILA FW26 at Milan Fashion Week: three shot on set, two created with AI. Plus the F-Box AI installation at Salone del Mobile 2023.",
+            "title": "FILA Fashion Films FW26: Shot on Set and Made with AI | Case Study",
+            "description": "How five FILA fashion films for Milan Fashion Week FW26 were made: three on set, two with AI, one campaign. Plus the F-Box installation, Salone del Mobile.",
             "crumb": "Case study · FILA",
             "label": "Case study · Fashion film · AI",
             "h1": "FILA.<br>Three films on set, two <em>without one.</em>",

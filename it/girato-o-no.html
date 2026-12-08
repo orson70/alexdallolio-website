@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Girato o no? | Alex Dallolio</title>
+<meta name="description" content="Sei immagini. Alcune le ho girate su un set, altre non sono mai passate davanti a una macchina da presa. Indovina quali.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Girato o no?">
+<meta property="og:description" content="Sei immagini. Indovina quali sono state girate davvero.">
+<style>
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/bodoni-moda-normal.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 900;font-display:swap;src:url(/assets/fonts/bodoni-moda-italic.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:300;font-display:swap;src:url(/assets/fonts/montserrat-300.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:400;font-display:swap;src:url(/assets/fonts/montserrat-400.woff2) format('woff2')}
+@font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-400.woff2) format('woff2')}
+:root{--ink:#EEE9DF;--dim:#A9A294;--sig:#D5B893;--bg:#0d0c0b;--luce:#25344F;--serif:'Bodoni Moda',Didot,serif;--sans:'Montserrat',system-ui,sans-serif;--mono:'Plex',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+
+/* la luce della stanza cambia con l'ora di chi guarda */
+.luce{position:fixed;inset:-20%;background:radial-gradient(60% 55% at 50% 42%,var(--luce),transparent 70%);opacity:.9;transition:background 3s ease;pointer-events:none}
+.grana{position:fixed;inset:-50%;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grana .9s steps(3) infinite;z-index:5}
+@keyframes grana{33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-4%)}}
+
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;z-index:10;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:lowercase;color:var(--dim)}
+.top a{text-decoration:none;color:var(--ink);letter-spacing:.3em}
+.orologio{font-variant-numeric:tabular-nums}
+.orologio b{font-weight:400;color:var(--sig)}
+
+.scena{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;transition:opacity .9s ease}
+.scena[hidden]{display:none}
+.via{opacity:0;pointer-events:none}
+
+/* ingresso */
+.titolo{font-family:var(--serif);font-weight:500;font-size:clamp(54px,11vw,150px);line-height:.92;letter-spacing:-.02em}
+.titolo em{font-style:italic;color:var(--sig);font-weight:400}
+.sotto{max-width:520px;margin:28px auto 0;font-family:var(--serif);font-style:italic;font-size:clamp(17px,2vw,21px);line-height:1.45;color:var(--ink);opacity:.86}
+.via-btn{margin-top:44px;font-family:var(--mono);font-size:12px;letter-spacing:.32em;text-transform:lowercase;padding:15px 26px;border:1px solid rgba(239,231,218,.5);transition:background .4s,color .4s}
+.via-btn:hover,.via-btn:focus-visible{background:var(--ink);color:#111;outline:none}
+.piano{opacity:0;transform:translateY(12px);animation:posa 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.piano.p2{animation-delay:.5s}.piano.p3{animation-delay:1.1s}
+@keyframes posa{to{opacity:1;transform:none}}
+
+/* il gioco */
+.quadro{position:fixed;inset:0;overflow:hidden;background:#000}
+.quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,filter 1s ease}
+.quadro img.qui{opacity:1;animation:respira 14s ease-out forwards}
+@keyframes respira{from{transform:scale(1.06)}to{transform:scale(1)}}
+.quadro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 55%,rgba(0,0,0,.72));pointer-events:none}
+.conta{position:fixed;left:28px;bottom:30px;z-index:6;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--dim)}
+.scelta{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;gap:14px;padding:0 24px calc(28px + env(safe-area-inset-bottom))}
+.scelta button{min-width:150px;font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-style:italic;padding:12px 26px 14px;border:1px solid rgba(239,231,218,.45);background:rgba(10,10,10,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .35s,color .35s,opacity .5s}
+.scelta button:hover,.scelta button:focus-visible{background:var(--ink);color:#111;outline:none}
+.scelta.chiusa button{opacity:0;pointer-events:none}
+
+.verdetto{position:fixed;left:0;right:0;bottom:0;z-index:7;padding:0 28px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.verdetto.qui{opacity:1;transform:none;pointer-events:auto}
+.verdetto .esito{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:lowercase;color:var(--sig)}
+.verdetto .verita{margin-top:10px;font-family:var(--serif);font-size:clamp(30px,4.6vw,58px);line-height:1}
+.verdetto .verita em{font-style:italic;color:var(--sig);font-weight:400}
+.verdetto .cosa{margin-top:12px;max-width:560px;font-size:14px;line-height:1.6;color:var(--ink);opacity:.82}
+.verdetto .avanti{margin-top:20px}
+
+/* fine */
+.fine .punteggio{font-family:var(--serif);font-size:clamp(46px,8vw,110px);line-height:.95}
+.fine .punteggio em{font-style:italic;color:var(--sig);font-weight:400}
+.fine .commento{max-width:540px;margin:24px auto 0;font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,23px);line-height:1.45}
+.fine .invito{margin-top:40px;font-size:15px;line-height:1.6;max-width:460px;color:var(--ink);opacity:.9}
+.fine .porte{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.fine .porte a,.fine .porte button{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:lowercase;text-decoration:none;padding:14px 22px;border:1px solid rgba(239,231,218,.4);transition:background .35s,color .35s}
+.fine .porte .primo{border-color:var(--sig);color:var(--sig)}
+.fine .porte a:hover,.fine .porte button:hover{background:var(--ink);color:#111}
+.fine .piccolo{margin-top:30px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim)}
+
+@media (max-width:640px){
+  .top{padding:16px 18px}
+  .scelta button{min-width:0;flex:1;white-space:nowrap;font-size:22px;padding:10px 12px 12px}
+  .conta{left:18px;bottom:auto;top:52px}
+}
+@media (orientation:portrait){
+  .quadro::before{content:"";position:absolute;inset:-60px;background:var(--sfondo,none) center/cover;filter:blur(34px) brightness(.38);transition:background-image .8s}
+  .quadro img{object-fit:contain;object-position:50% 40%}
+}
+@media (prefers-reduced-motion:reduce){.grana,.quadro img.qui,.piano{animation:none!important;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="luce" id="luce"></div>
+<div class="grana"></div>
+
+<header class="top">
+  <a href="/it/">alexdallolio</a>
+  <span class="orologio" id="orologio" title="qui il tempo va all'indietro"></span>
+</header>
+
+<!-- ingresso -->
+<section class="scena" id="ingresso">
+  <h1 class="titolo piano">Girato<br><em>o no?</em></h1>
+  <p class="sotto piano p2">Sei immagini. Alcune le ho girate su un set, con una troupe. Altre non sono mai passate davanti a una macchina da presa. Indovina quali.</p>
+  <button class="via-btn piano p3" id="comincia">comincia</button>
+</section>
+
+<!-- gioco -->
+<section class="scena" id="gioco" hidden>
+  <div class="quadro" id="quadro"></div>
+  <div class="conta" id="conta"></div>
+  <div class="scelta" id="scelta">
+    <button data-v="girato">girato</button>
+    <button data-v="ai">non girato</button>
+  </div>
+  <div class="verdetto" id="verdetto">
+    <span class="esito" id="esito"></span>
+    <p class="verita" id="verita"></p>
+    <p class="cosa" id="cosa"></p>
+    <button class="via-btn avanti" id="avanti">avanti</button>
+  </div>
+</section>
+
+<!-- fine -->
+<section class="scena fine" id="fine" hidden>
+  <p class="punteggio piano" id="punteggio"></p>
+  <p class="commento piano p2" id="commento"></p>
+  <p class="invito piano p3">Hai in testa una scena che non si può girare? Si parte da lì.</p>
+  <div class="porte piano p3">
+    <a class="primo" href="mailto:alexdallolio@alexdallolio.com?subject=Una%20scena%20che%20non%20si%20pu%C3%B2%20girare">scrivimi</a>
+    <a href="/it/a-modo-mio.html">guarda i film</a>
+    <button id="sfida">sfida un collega</button>
+  </div>
+  <p class="piccolo piano p3"><button id="ancora">rigioca</button></p>
+</section>
+
+<script>
+(()=>{
+const N=6;
+const $=id=>document.getElementById(id);
+
+/* luce secondo l'ora: alba, giorno, imbrunire azzurro, notte */
+function luce(){
+  const h=new Date().getHours()+new Date().getMinutes()/60;
+  const c= h<5?'#141c2b': h<8?'#4a3a3a': h<17?'#3a3226': h<20.5?'#2b4a6e': '#1B2632';
+  $('luce').style.setProperty('--luce',c);
+  document.documentElement.style.setProperty('--luce',c);
+}
+luce();setInterval(luce,60000);
+
+/* orologio: l'ora vera, ma i secondi vanno all'indietro */
+const t0=Date.now();
+function orologio(){
+  const back=new Date(t0-(Date.now()-t0));
+  const p=n=>String(n).padStart(2,'0');
+  $('orologio').innerHTML=p(back.getHours())+':'+p(back.getMinutes())+'<b>:'+p(back.getSeconds())+'</b>';
+}
+orologio();setInterval(orologio,250);
+
+let pool=[],giro=[],i=0,giusti=0;
+fetch('/girato/frames.json').then(r=>r.json()).then(d=>{pool=d});
+
+function mescola(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a}
+function prepara(){
+  const usati={};
+  // quante volte ogni immagine è già uscita su questo browser: prima quelle mai viste
+  let viste={};try{viste=JSON.parse(localStorage.getItem('girato-viste'))||{}}catch(e){}
+  // al massimo due immagini dello stesso lavoro per giro
+  const prendi=(v,n)=>{const out=[];for(const f of mescola(pool.filter(f=>f.v===v)).sort((a,b)=>(viste[a.img]||0)-(viste[b.img]||0))){if(out.length===n)break;if((usati[f.film]||0)<2){usati[f.film]=(usati[f.film]||0)+1;out.push(f)}}return out};
+  const g=prendi('girato',2+(Math.random()*3|0)); // tra 2 e 4 girati: il conto non si indovina
+  giro=mescola(g.concat(prendi('ai',N-g.length)));
+  giro.forEach(f=>viste[f.img]=(viste[f.img]||0)+1);
+  try{localStorage.setItem('girato-viste',JSON.stringify(viste))}catch(e){}
+  // precarica
+  giro.forEach(f=>{const im=new Image();im.src=f.img});
+}
+function mostra(){
+  const f=giro[i];
+  $('conta').textContent=String(i+1).padStart(2,'0')+' / '+String(giro.length).padStart(2,'0');
+  const q=$('quadro'),im=new Image();
+  im.alt='';im.src=f.img;q.style.setProperty('--sfondo','url('+f.img+')');
+  q.appendChild(im);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.add('qui')));
+  [...q.children].slice(0,-1).forEach(o=>{o.classList.remove('qui');setTimeout(()=>o.remove(),1300)});
+  $('scelta').classList.remove('chiusa');
+  $('verdetto').classList.remove('qui');
+}
+function scegli(v){
+  const f=giro[i]; if($('scelta').classList.contains('chiusa'))return;
+  const ok=v===f.v; if(ok)giusti++;
+  $('scelta').classList.add('chiusa');
+  $('esito').textContent=ok?'giusto':'sbagliato';
+  $('verita').innerHTML=f.v==='girato'?'Girato. <em>Davvero.</em>':'Mai <em>girato.</em>';
+  $('cosa').textContent=f.cosa;
+  $('avanti').textContent=i<giro.length-1?'avanti':'com’è andata';
+  setTimeout(()=>$('verdetto').classList.add('qui'),250);
+  setTimeout(()=>$('avanti').focus({preventScroll:true}),900);
+}
+function fine(){
+  const n=giro.length;
+  $('punteggio').innerHTML=giusti+' <em>su</em> '+n;
+  $('commento').textContent=
+    giusti===n?'Occhio da regista. Allora possiamo lavorare insieme.':
+    giusti>=n-1?'Quasi. Una ti ha ingannato, ed era fatta apposta.':
+    giusti>=n/2?'Metà e metà. Il confine non si vede più, ed è questo il punto.':
+    'Non si vede la differenza. Ed è esattamente questo il mestiere.';
+  vai('fine');
+}
+function vai(id){
+  ['ingresso','gioco','fine'].forEach(s=>{const e=$(s);if(s===id){e.hidden=false;e.classList.remove('via')}else{e.classList.add('via');setTimeout(()=>{if(s!==id)e.hidden=true},900)}});
+  if(id==='fine')document.querySelectorAll('#fine .piano').forEach(e=>{e.style.animation='none';e.offsetHeight;e.style.animation=''});
+}
+function parti(){prepara();i=0;giusti=0;$('quadro').innerHTML='';vai('gioco');mostra()}
+
+$('comincia').onclick=()=>{ if(pool.length)parti(); else setTimeout(parti,600) };
+$('scelta').onclick=e=>{const b=e.target.closest('button');if(b)scegli(b.dataset.v)};
+$('avanti').onclick=()=>{ if(++i<giro.length)mostra(); else fine() };
+$('ancora').onclick=parti;
+$('sfida').onclick=async()=>{
+  const txt='Ho indovinato '+giusti+' su '+giro.length+'. Tu riconosci cosa è stato girato davvero?';
+  const url=location.origin+location.pathname;
+  if(navigator.share){try{await navigator.share({title:'Girato o no?',text:txt,url})}catch(e){}}
+  else{try{await navigator.clipboard.writeText(txt+' '+url);$('sfida').textContent='link copiato'}catch(e){}}
+};
+document.addEventListener('keydown',e=>{
+  if($('gioco').hidden)return;
+  const k=e.key.toLowerCase();
+  if(!$('scelta').classList.contains('chiusa')){if(k==='g')scegli('girato');if(k==='n')scegli('ai')}
+  else if(k==='enter'||k===' '||k==='arrowright'){e.preventDefault();$('avanti').click()}
+});
+})();
+</script>
+</body>
+</html>

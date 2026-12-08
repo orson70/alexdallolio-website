@@ -487,14 +487,18 @@ def render_home_new(lang: str, base: str, robots: str) -> str:
         "lang": lang, "title": e(t["title"]), "description": e(t["description"]), "robots": robots,
         "canonical": url, "hreflang": hreflang, "og_title": e(t["og_title"]), "og_description": e(t["og_description"]),
         "og_locale": "it_IT" if lang == "it" else "en_US", "jsonld": jsonld,
-        "nav1": t["nav"][0], "nav_emotional": f'<a href="{LP.PAGES["a_modo_mio"][lang]["path"]}">{MODO[lang]}</a>' + (f'<a href="{EMOTIONAL[lang]}">Emotional</a>' if lang in EMOTIONAL else ""), "corridoio": CORRIDOIO[lang], "nav2": t["nav"][1], "nav3": t["nav"][2],
+        "nav1": t["nav"][0], "nav_emotional": f'<a href="{LP.PAGES["a_modo_mio"][lang]["path"]}">{MODO[lang]}</a>', "corridoio": CORRIDOIO[lang], "nav2": t["nav"][1], "nav3": t["nav"][2],
         "nav_all": "Tutti i film" if lang == "it" else "All films", "nav_all_href": PAGES["videos"][lang]["path"],
         "nav_room": "Stanza" if lang == "it" else "Room", "home_href": "/it/" if lang == "it" else "/", "room_href": "/stanza/" if lang == "it" else "/room/",
         "h1": t["h1"], "sub": t["sub"], "role": t["role"], "scroll": t["scroll"],
         "nworks": f"{len(H.WORKS):02d}", "frames": "\n".join(frames), "prev": t["prev"], "next": t["next"], "cta_h": t["cta_h"], "cta_mail": t["cta_mail"],
         "facts": facts, "links": links, "tac_h": t["tac_h"], "tac_href": t["tac_all"][1], "tac_all": t["tac_all"][0], "tac_room": t["tac_room"],
         "who_h": t["who_h"], "bio": t["bio"], "clients_label": t["clients_label"], "brands": H.BRANDS, "agencies": t["agencies"],
-        "book": t["book"], "other_lang": t["other_lang"][0], "other_href": other_href, "other_code": other, "other_short": other.upper(), "close": t["close"],
+        "book": t["book"], "ask": t["ask"],
+        "nav_gioco": '<a href="/it/girato-o-no.html">Gioca</a>' if lang == "it" else "",
+        "gioco": ('<a class="gioco" href="/it/girato-o-no.html"><span class="gq">Girato <em>o no?</em></span>'
+                  '<p class="gt">Sei immagini. Alcune le ho girate, altre non sono mai esistite. Indovina.</p>'
+                  '<span class="gv mono">gioca</span></a>') if lang == "it" else "", "other_lang": t["other_lang"][0], "other_href": other_href, "other_code": other, "other_short": other.upper(), "close": t["close"],
     }
     out = (SRC / "home.template.html").read_text()
     for k, v in vals.items():
@@ -537,10 +541,8 @@ def restyle(src: str, lang: str, key: str = "") -> str:
     home = "/it/" if lang == "it" else "/"
     a, b, c, r, d = NAV_NUOVO[lang]
     room = "/stanza/" if lang == "it" else "/room/"
-    nav_ul = (f'<ul>\n    <li><a href="{home}#film">{a}</a></li>\n'
+    nav_ul = (f'<ul>\n    <li><a href="{PAGES["videos"][lang]["path"]}">{a}</a></li>\n'
               f'    <li><a href="{LP.PAGES["a_modo_mio"][lang]["path"]}">{MODO[lang]}</a></li>\n'
-              + (f'    <li><a href="{EMOTIONAL[lang]}">Emotional</a></li>\n' if lang in EMOTIONAL else "")
-              + f'    <li><a href="{PAGES["videos"][lang]["path"]}">{b}</a></li>\n'
               f'    <li><a href="{LP.PAGES["aifilms"][lang]["path"]}">{c}</a></li>\n'
               f'    <li><a href="{room}">{r}</a></li>\n'
               f'    <li><a href="{home}#contatti">{d}</a></li>\n  </ul>')
