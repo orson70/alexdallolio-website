@@ -292,15 +292,13 @@ body.kb.gl .sheet .hint{bottom:-40px}
 </div>
 
 <script>
-// ── Suono: tutto generato dal vivo (Web Audio), parte solo se il visitatore lo accende ──
+// ── Suono: specchietti che tintinnano (file creati con earshot), parte solo se il visitatore lo accende ──
 const SOUND = (() => {
-  let ac = null, master = null, on = false, amb = null;
+  let ac = null, master = null, on = false;
   const btn = document.getElementById('snd');
-  function noiseBuf(sec, brown) {
-    const b = ac.createBuffer(1, ac.sampleRate * sec, ac.sampleRate), d = b.getChannelData(0); let last = 0;
-    for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; d[i] = brown ? (last = (last + .02 * w) / 1.02) * 3.5 : w; }
-    return b;
-  }
+  const buf_ = {};   // campioni decodificati
+  const load = n => fetch('/stanza/suono/' + n + '.m4a').then(r => { if (!r.ok) throw r; return r.arrayBuffer(); })
+    .then(a => new Promise((ok, no) => ac.decodeAudioData(a, ok, no))).then(b => (buf_[n] = b));
   function init() {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
@@ -314,18 +312,9 @@ const SOUND = (() => {
       bars.forEach((b, i) => { b.style.height = Math.max(2, Math.min(12, rms * 90 * (1 + i * .35) * (0.6 + Math.random() * .6))) + 'px'; });
       requestAnimationFrame(meter);
     })();
-    // ambiente: aria della stanza (rumore marrone filtrato che respira) + ronzio lontano
-    const air = ac.createBufferSource(); air.buffer = noiseBuf(6, true); air.loop = true;
-    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100;
-    const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = .07; lg.gain.value = 500; lfo.connect(lg).connect(lp.frequency);
-    const ag = ac.createGain(); ag.gain.value = .5; air.connect(lp).connect(ag).connect(master);
-    // ronzio da proiettore: armoniche medie, udibili anche dagli altoparlanti del portatile
-    const hum = ac.createOscillator(), hum2 = ac.createOscillator(), hf = ac.createBiquadFilter(), hg = ac.createGain();
-    hum.type = 'sawtooth'; hum2.type = 'sawtooth'; hum.frequency.value = 110; hum2.frequency.value = 165.2; hum2.detune.value = 6;
-    hf.type = 'bandpass'; hf.frequency.value = 520; hf.Q.value = .8; hg.gain.value = .045;
-    hum.connect(hf); hum2.connect(hf); hf.connect(hg).connect(master);
-    air.start(); lfo.start(); hum.start(); hum2.start();
-    amb = { ag, hg };
+    // fondo: gli specchietti, a ondate con pause (il file inizia e finisce nel silenzio, quindi gira senza stacco)
+    load('specchietti').then(b => { const src = ac.createBufferSource(); src.buffer = b; src.loop = true; src.connect(master); src.start(); }).catch(() => {});
+    load('tin').catch(() => {}); load('chime').catch(() => {});
   }
   function set(v) {
     on = v; btn.setAttribute('aria-pressed', v); btn.textContent = v ? '♪ Suono: sì' : '♪ Suono: no';
@@ -345,25 +334,20 @@ const SOUND = (() => {
     if (want && !(e.target && e.target.id === 'snd')) set(true);
   };
   addEventListener('pointerdown', first); addEventListener('keydown', first);
-  const burst = (dur, f, q, gain, delay = 0) => {
-    if (!on || !ac) return;
-    const t = ac.currentTime + delay, src = ac.createBufferSource(); src.buffer = noiseBuf(dur + .05);
-    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q;
-    const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .006); g.gain.exponentialRampToValueAtTime(.0005, t + dur);
-    src.connect(bp).connect(g).connect(master); src.start(t); src.stop(t + dur + .05);
+  const play = (n, gain, rate = 1, delay = 0) => {
+    if (!on || !ac || !buf_[n]) return;
+    const src = ac.createBufferSource(); src.buffer = buf_[n]; src.playbackRate.value = rate;
+    const g = ac.createGain(); g.gain.value = gain; src.connect(g).connect(master); src.start(ac.currentTime + delay);
   };
+  const note = () => [1, 1.122, 1.26, 1.498, 1.682][Math.floor(Math.random() * 5)];   // scala pentatonica: non stona mai
+  let last = 0;
   return {
-    pen(ch) { if (ch === ' ' || ch === '\n') return burst(.05, 1300, 1, .18); burst(.06 + Math.random() * .05, 2600 + Math.random() * 2000, 1.8 + Math.random() * 1.5, .55); },
-    rustle() { for (let i = 0; i < 12; i++) burst(.08 + Math.random() * .14, 1200 + Math.random() * 4000, 1, .35 + Math.random() * .25, i * .06 + Math.random() * .04); },
-    swell() {
-      if (!on || !ac) return;
-      const t = ac.currentTime + .6;
-      [220, 277.2, 329.6, 440].forEach((f, i) => {
-        const o = ac.createOscillator(), g = ac.createGain(); o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = f; o.detune.value = (Math.random() - .5) * 8;
-        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + 1.6); g.gain.linearRampToValueAtTime(0, t + 5.5);
-        o.connect(g).connect(master); o.start(t); o.stop(t + 5.6);
-      });
+    pen(ch) {   // un tintinnio leggero ogni tanto, non a ogni tasto
+      const now = performance.now(); if (ch === ' ' || ch === '\n' || now - last < 170) return; last = now;
+      play('tin', .05 + Math.random() * .03, note());
     },
+    rustle() { for (let i = 0; i < 3; i++) play('tin', .07, note() * .75, i * .11); },
+    swell() { play('chime', .16, 1, .6); play('chime', .09, .75, 1.8); },
   };
 })();
 
