@@ -15,6 +15,9 @@ PAIRS = [
     ('<a href="/it/" title="Torna al sito" aria-label="Alex Dallolio, torna al sito">', '<a href="/" title="Back to the site" aria-label="Alex Dallolio, back to the site">'),
     ("♪ Suono: no</button>", "♪ Sound: off</button>"),
     ("btn.textContent = v ? '♪ Suono: sì' : '♪ Suono: no';", "btn.textContent = v ? '♪ Sound: on' : '♪ Sound: off';"),
+    ('← torna al sito', '← back to the site'),
+    ('+ Ingrandisci il foglio', '+ Enlarge the sheet'),
+    ('− Rimpicciolisci', '− Shrink'),
     ('Trascina lo spazio per girarlo · rotella per avvicinarti', 'Drag the space to turn it · scroll to move closer'),
     ('Trascina col dito per girarlo · due dita per avvicinarti', 'Drag with a finger to turn it · two fingers to move closer'),
     ('<nav class="doors mono" id="porte" aria-label="Le altre stanze"><span>Le altre stanze</span><a href="/it/#film">La moviola</a><a href="/it/ai-films.html">Il taccuino</a><a href="/it/videos.html">Tutti i film</a><a href="/it/#chi">Chi sono</a></nav>',
@@ -68,5 +71,5 @@ PAIRS = [
     ("\"tocca per l'audio\" : \"clic per l'audio\"", "\"tap for sound\" : \"click for sound\""),
     ("btn.textContent = '♪ Suono: sì'; btn.setAttribute", "btn.textContent = '♪ Sound: on'; btn.setAttribute"),
     ("lb.innerHTML = '<button type=\"button\" aria-label=\"Chiudi\">×</button>", "lb.innerHTML = '<button type=\"button\" aria-label=\"Close\">×</button>"),
-    ('<script type="module" src="foglio3d.js"></script>', '<script type="module" src="/stanza/foglio3d.js"></script>'),
+    ('<script type="module" src="foglio3d.js?v=2"></script>', '<script type="module" src="/stanza/foglio3d.js?v=2"></script>'),
 ]

@@ -64,6 +64,10 @@ body.answering .doors,body.answering .gesture-hint{opacity:0;pointer-events:none
              linear-gradient(calc(var(--la,120) * 1deg),transparent 40%,rgba(80,60,30,.10));mix-blend-mode:soft-light}
 .room,#cube{cursor:grab}
 .room,#cube,.stage{touch-action:none}
+.zbtn{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;top:22px;z-index:7;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:30px;padding:10px 16px;cursor:pointer}
+body.zoomed .prompt,body.zoomed .offer-line,body.zoomed .gesture-hint{opacity:0;pointer-events:none}
+@media (max-width:760px){.zbtn{top:auto;bottom:100px}body .gesture-hint{top:90px;bottom:auto;width:92%;font-size:8.5px;line-height:1.5;letter-spacing:.08em}}
+body.answering .zbtn,body:not(.gl) .zbtn{display:none}
 body.dragging,body.dragging .room{cursor:grabbing}
 .gesture-hint{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);color:var(--dim);z-index:6;transition:opacity 1.2s;pointer-events:none;text-align:center}
 .sheet.fold{transform:rotateX(78deg) translateY(-30px) scale(.8);opacity:0}
@@ -171,8 +175,11 @@ body.kb.gl .sheet .hint{bottom:-40px}
 .top{align-items:flex-start}
 @media (min-width:601px){
   .stage{justify-content:flex-end;padding-bottom:128px}
-  .sheet{width:min(470px,84vw);min-height:min(34vh,320px)}
-  body.gl .sheet{width:min(470px,84vw);height:min(34vh,320px);min-height:0}
+  /* il foglio cresce con la finestra (la scrittura con lui: ci pensa foglio3d.js) */
+  .stage{--h:min(600px,max(min(34vh,320px),calc(100vh - 430px)))}
+  .sheet{width:max(min(470px,84vw),min(calc(var(--h) * 1.47),72vw));min-height:var(--h)}
+  body.gl .sheet{width:max(min(470px,84vw),min(calc(var(--h) * 1.47),72vw));height:var(--h);min-height:0}
+  .prompt{font-size:clamp(22px,2.2vw,46px)}
 }
 @media (max-width:600px){.brand svg{width:120px}html[data-luce] .brand-n{font-size:10.5px;letter-spacing:.34em;margin-right:-.34em}html[data-luce] .brand{gap:7px}}
 .done{opacity:.5;white-space:nowrap}
@@ -218,8 +225,9 @@ body.kb.gl .sheet .hint{bottom:-40px}
 <body>
 <div class="room"></div>
 <canvas id="cube" aria-hidden="true"></canvas>
+<button type="button" class="zbtn mono" id="zbtn">+ Enlarge the sheet</button>
 <video id="proj" data-src="/aifilms/DcUTu47R_im.mp4" muted loop playsinline preload="none" style="display:none"></video>
-<div class="top mono"><a href="/" title="Back to the site" aria-label="Alex Dallolio, back to the site"><span class="brand"><svg viewBox="0 0 764 124" aria-hidden="true"><path d="M2 122 H762 V2" fill="none" stroke="currentColor" stroke-width="4"/></svg><span class="brand-n">alexdallolio</span></span></a><span class="tr"><a class="lngs" href="/stanza/" hreflang="it">IT</a><button type="button" id="snd" aria-pressed="false">♪ Sound: off</button><span id="vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div>
+<div class="top mono"><a href="/" title="Back to the site" aria-label="Alex Dallolio, back to the site"><span class="brand"><svg viewBox="0 0 764 124" aria-hidden="true"><path d="M2 122 H762 V2" fill="none" stroke="currentColor" stroke-width="4"/></svg><span class="brand-n">alexdallolio</span></span><span style="display:block;margin-top:8px;opacity:.75">← back to the site</span></a><span class="tr"><a class="lngs" href="/stanza/" hreflang="it">IT</a><button type="button" id="snd" aria-pressed="false">♪ Sound: off</button><span id="vu" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div>
 <div class="gesture-hint mono" id="ghint"><span class="g-mouse">Drag the space to turn it · scroll to move closer</span><span class="g-touch">Drag with a finger to turn it · two fingers to move closer</span></div>
 <nav class="doors mono" id="porte" aria-label="The other rooms"><span>The other rooms</span><a href="/#film">The editing table</a><a href="/ai-films.html">The notebook</a><a href="/videos.html">All films</a><a href="/#chi">About me</a></nav>
 
@@ -522,9 +530,19 @@ addEventListener('pointermove', e => {
 });
 const endDrag = () => { drag = null; document.body.classList.remove('dragging'); };
 addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+// il foglio si ingrandisce da solo: rotella o pizzico sul foglio, doppio clic, o il bottone
+const zbtn = document.getElementById('zbtn');
+function zoomFoglio(z) {
+  window.paperZoom = Math.min(2.2, Math.max(1, z));
+  document.body.classList.toggle('zoomed', window.paperZoom > 1.02);
+  zbtn.textContent = window.paperZoom > 1.02 ? '− Shrink' : '+ Enlarge the sheet';
+}
+zbtn.addEventListener('click', () => zoomFoglio((window.paperZoom || 1) > 1.02 ? 1 : 1.8));
+document.getElementById('sheet').addEventListener('dblclick', () => zbtn.click());
 addEventListener('wheel', e => {
   if (e.target.closest('.panel,.answer.on,#ig-lb')) return;
   e.preventDefault();
+  if (e.target.closest('.sheet')) { zoomFoglio((window.paperZoom || 1) * (1 - e.deltaY * (e.ctrlKey ? .01 : .0015))); hideHint(); return; }
   cube.zoom = Math.min(2.6, Math.max(.55, cube.zoom * (1 - e.deltaY * .0012)));
   hideHint();
 }, { passive: false });
@@ -533,7 +551,9 @@ addEventListener('touchstart', e => { if (e.touches.length === 2) pinch = Math.h
 addEventListener('touchmove', e => {
   if (e.touches.length !== 2 || !pinch) return;
   const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-  cube.zoom = Math.min(2.6, Math.max(.55, cube.zoom * d / pinch)); pinch = d; hideHint();
+  if (e.target.closest('.sheet')) zoomFoglio((window.paperZoom || 1) * d / pinch);
+  else cube.zoom = Math.min(2.6, Math.max(.55, cube.zoom * d / pinch));
+  pinch = d; hideHint();
 }, { passive: true });
 addEventListener('touchend', () => { pinch = null; });
 const ghint = document.getElementById('ghint');
@@ -738,7 +758,7 @@ function openIG(code) {
   lb.classList.add('open');
 }
 </script>
-<script type="module" src="/stanza/foglio3d.js"></script>
+<script type="module" src="/stanza/foglio3d.js?v=2"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "58b944eb6fc94ecb8296d9cb5182b782"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/assets/vivo.js" defer></script>
 </body>

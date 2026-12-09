@@ -11,7 +11,8 @@ try {
 } catch (e) { renderer = null; }
 if (!renderer || !renderer.getContext()) throw new Error('niente WebGL: resta il foglio classico');
 
-const S = Math.min(3, Math.max(2, Math.ceil(devicePixelRatio || 1)));   // risoluzione della texture: 3x sugli schermi Retina del telefono
+let S = 2;                       // risoluzione della texture, ricalcolata in build()
+let K = 1, CW = 0, CH = 0;       // K: ingrandimento del foglio sugli schermi grandi; CW x CH: misura a video
 const gl = renderer.domElement;
 gl.id = 'paper3d';
 Object.assign(gl.style, { position: 'fixed', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 0 });
@@ -225,10 +226,15 @@ const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasic
 shadow.renderOrder = -1; scene.add(shadow);
 let mesh;
 function build() {
-  PW = holder.offsetWidth; PH = holder.offsetHeight;
+  CW = holder.offsetWidth; CH = holder.offsetHeight;
+  // il foglio si disegna come un 470x320 e si ingrandisce tutto insieme: carta, righe e scrittura
+  K = Math.max(1, Math.min(CW / 470, CH / 320));
+  PW = Math.round(CW / K); PH = Math.round(CH / K);
+  S = Math.min(4, Math.max(2, Math.ceil(K * Math.min(devicePixelRatio || 1, K > 1 ? 2 : 3))));
   uniforms.uW.value = PW; uniforms.uH.value = PH;
   if (mesh) { mesh.geometry.dispose(); scene.remove(mesh); }
   mesh = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH, 120, 96), material);
+  mesh.scale.setScalar(K);
   scene.add(mesh);
   paintPaper();
   texture.dispose();
@@ -241,11 +247,11 @@ function fit() {
   renderer.setSize(W, H, false);
   luogo.resize(W, H);
   camera.aspect = W / H; camera.position.z = (H / 2) / Math.tan(THREE.MathUtils.degToRad(35 / 2)); camera.updateProjectionMatrix();
-  if (!mesh || holder.offsetWidth !== PW || holder.offsetHeight !== PH) build();
+  if (!mesh || holder.offsetWidth !== CW || holder.offsetHeight !== CH) build();
 }
 
 // ── movimento: mouse, respiro, onda, piega e volo
-let mx = 0, my = 0, kick = 0, folding = 0, foldT = 0, flyT = 0;
+let pz = 1, mx = 0, my = 0, kick = 0, folding = 0, foldT = 0, flyT = 0;
 let rx = 0, ry = 0, vx = 0, vy = 0, drop = reduce ? 0 : 1, dropV = 0, curl = 80;
 addEventListener('pointermove', e => {
   mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
@@ -279,12 +285,18 @@ function loop(now) {
   uniforms.uCurl.value = curl * (1 - foldT);
   const px = r.left + r.width / 2 - innerWidth / 2;
   const py = -(r.top + r.height / 2 - innerHeight / 2) + (reduce ? 0 : Math.sin(t * 1.1) * 7);
-  mesh.position.set(px, py + drop * innerHeight * .55 + fly * 260, fly * 180 + kick * 8);
+  pz += ((window.paperZoom || 1) - pz) * (reduce ? 1 : ease(.16, dt));
+  mesh.scale.setScalar(K * pz);
+  // ingrandito va al centro; se esce dallo schermo si esplora muovendo il mouse (o il dito)
+  const q = Math.min(1, (pz - 1) / .3);
+  const zx = px * (1 - q) - mx * Math.max(0, CW * pz - innerWidth + 40) * 1.2;
+  const zy = py * (1 - q) + my * Math.max(0, CH * pz - innerHeight + 80) * 1.2;
+  mesh.position.set(zx, zy + drop * innerHeight * .55 + fly * 260, fly * 180 + kick * 8);
   mesh.rotation.set(rx + (reduce ? 0 : Math.sin(t * .9) * .045) - fly * .6 - drop * .7, ry + (reduce ? 0 : Math.cos(t * .7) * .06),
     -.028 + (reduce ? 0 : Math.sin(t * .55) * .012) + fly * .3 + drop * .2);
   shadow.visible = mesh.visible;
-  shadow.scale.set(PW * 1.5, PH * 1.55, 1);
-  shadow.position.set(px - ry * 90, py - 44 + rx * 60, -110);
+  shadow.scale.set(CW * 1.5 * pz, CH * 1.55 * pz, 1);
+  shadow.position.set(zx - ry * 90, zy - 44 + rx * 60, -110);
   shadow.material.opacity = .6 * (1 - fly) * (1 - foldT * .5) * (1 - Math.min(1, Math.abs(drop)));
   luogo.update(reduce ? 0 : t, dt, !!folding, typeof cube !== 'undefined' ? cube.zoom : 1, kick);
   if (dirty) { dirty = false; paintText(performance.now()); }
