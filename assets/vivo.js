@@ -70,6 +70,8 @@
   if (location.hash==='#commercial' && d.querySelector('.video-card')) {
     var SPOT=['Chopard','Best in Parking','Molto Bello','John Richmond','Luisa Spagnoli','Cromia','Dimensione Danza','Canali Mood'];
     d.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+    // dentro Commercial non ci sono documentari né AI: i due bottoni darebbero pagina vuota
+    d.querySelectorAll('.filter-btn[data-filter="documentary"],.filter-btn[data-filter="ai"]').forEach(function(b){b.style.display='none';});
     d.querySelectorAll('.video-card').forEach(function(c){var t=c.textContent;c.style.display=SPOT.some(function(x){return t.indexOf(x)>-1;})?'':'none';});
   }
   var cose = d.querySelectorAll('.sp, .prose p, .sr');
