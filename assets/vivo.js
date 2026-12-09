@@ -74,6 +74,13 @@
     d.querySelectorAll('.filter-btn[data-filter="documentary"],.filter-btn[data-filter="ai"]').forEach(function(b){b.style.display='none';});
     d.querySelectorAll('.video-card').forEach(function(c){var t=c.textContent;c.style.display=SPOT.some(function(x){return t.indexOf(x)>-1;})?'':'none';});
   }
+
+  // reel della summa: partono in vista, click = grande con audio
+  (function(){var R=d.querySelectorAll('.rl');if(!R.length)return;
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(x){x.forEach(function(e){var m=e.target.querySelector('video');if(e.isIntersecting){if(!m.src)m.src=e.target.dataset.src;m.play().catch(function(){});}else if(!e.target.classList.contains('on')){m.pause();}});},{threshold:.3});R.forEach(function(r){io.observe(r);});}
+    R.forEach(function(r){r.addEventListener('click',function(){var m=r.querySelector('video'),on=r.classList.contains('on');
+      R.forEach(function(o){o.classList.remove('on');var q=o.querySelector('video');q.muted=true;q.loop=true;});
+      if(!on){r.classList.add('on');m.muted=false;m.loop=false;m.currentTime=0;m.play().catch(function(){});r.scrollIntoView({block:'center',behavior:'smooth'});}});});})();
   var cose = d.querySelectorAll('.sp, .prose p, .sr');
   if (!('IntersectionObserver' in window)) { cose.forEach(function (e) { e.classList.add('qui'); }); return; }
   var io = new IntersectionObserver(function (voci) {

@@ -183,3 +183,50 @@ html[data-luce] .vivo .brand-n,html.vivo[data-luce] .brand-n,html[data-luce] .br
 @media (hover:none){
   html[data-luce] .acceso img,html[data-luce] .acceso video,html[data-luce] .film.acceso button,html[data-luce] .frame.acceso img{filter:none}
 }
+
+/* ANTEPRIMA reel nelle stanze (non pubblicata) */
+.st .st-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:-1;transition:opacity .5s}
+.st:hover .st-v,.st.acceso .st-v{opacity:.8}
+.st{min-height:34vh;isolation:isolate}
+.st::before{z-index:0}
+.corr-tutti{display:inline-block;margin-top:5vh;font-family:'Bodoni Moda',Didot,serif;font-style:italic;font-size:clamp(20px,2vw,30px);color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;opacity:.85;transition:opacity .3s}
+.corr-tutti:hover{opacity:1}
+
+/* SUMMA DEL LAVORO: reel grandi prima di "Tutti i film" */
+.rl-g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rl{position:relative;display:block;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:16/9;overflow:hidden;color:#fff;text-align:left}
+.rl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .4s,transform .8s}
+.rl:hover video{opacity:1;transform:scale(1.03)}
+.rl-t{position:absolute;left:0;right:0;bottom:0;padding:5vh 24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.rl-t b{display:block;font-family:'Bodoni Moda',Didot,serif;font-weight:700;font-size:clamp(26px,3.2vw,52px);line-height:1}
+.rl-t i{display:block;margin-top:8px;font-family:'Bodoni Moda',Didot,serif;font-size:16px;opacity:.9}
+.rl.on{grid-column:1/-1}
+.rl.on video{object-fit:contain;opacity:1;transform:none}
+@media (max-width:800px){.rl-g{grid-template-columns:1fr}}
+
+/* didascalia sotto al reel, piccola */
+.rl{aspect-ratio:auto;background:none;overflow:visible}
+.rl video{position:static;display:block;width:100%;aspect-ratio:16/9;background:#000}
+.rl-t{position:static;padding:12px 2px 0;background:none;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.rl-t b{font-size:clamp(17px,1.5vw,22px);font-weight:700}
+.rl-t i{margin:0;font-size:14px;opacity:.7}
+.rl.on video{aspect-ratio:16/9}
+
+/* testi della home piu piccoli (09/12): erano enormi sotto i reel */
+html .facts{padding-top:12vh;padding-bottom:12vh}
+html .facts p{font-size:clamp(20px,2.1vw,32px);line-height:1.3;margin-bottom:.9em}
+
+/* 09/12: a modo mio = 4 film grandi in 2x2, piu aria fra un film e l'altro (anche in "il lavoro") */
+html .amodo ol{grid-template-columns:1fr 1fr;gap:clamp(44px,5vw,80px) clamp(28px,4vw,64px)}
+html .rl-g{gap:clamp(34px,4vw,64px) clamp(24px,3.5vw,56px)}
+@media (max-width:800px){html .amodo ol{grid-template-columns:1fr}}
+
+/* 09/12: "il lavoro" uguale ad "A modo mio": stesso titolo, stessa misura, stesso bottone */
+html .corr{padding:clamp(70px,11vw,150px) clamp(18px,5vw,70px);max-width:none}
+html .corr .corr-h{font-family:'Bodoni Moda',Didot,serif;font-weight:500;font-size:clamp(46px,9vw,128px);line-height:1;margin:0 0 clamp(36px,5vw,70px);text-align:center}
+html .corr .rl-g{max-width:1280px;margin:0 auto}
+html .corr .rl-t b{font-family:'Bodoni Moda',Didot,serif;font-weight:500;font-size:clamp(26px,2.3vw,34px);line-height:1.1}
+html .corr .rl-t i{font-style:normal;font-size:14px}
+html .corr .am-all{text-align:center;margin:clamp(44px,6vw,80px) 0 0}
+html .corr .am-all a{display:inline-block;border:1px solid var(--sig);color:var(--sig);padding:16px 30px;text-decoration:none;letter-spacing:.08em}
+html .corr .am-all a:hover{background:var(--sig);color:var(--bg)}

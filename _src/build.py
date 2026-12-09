@@ -269,12 +269,12 @@ def home_amodo(lang: str) -> str:
     page = LP.PAGES["a_modo_mio"][lang]
     cases = next(s for s in page["sections"] if s[0] == "cases")[2]
     tiles = []
-    for n, c in enumerate(cases, 1):
+    for n, c in enumerate(cases[:4], 1):
         img = c.get("poster") or (f'https://i.ytimg.com/vi/{c["yt"]}/hqdefault.jpg' if c.get("yt") else "/girato/a1.jpg")
         tiles.append(f'<li><a href="{page["path"]}#{case_id(c["titolo"])}"><img src="{img}" alt="" loading="lazy">'
                      f'<span class="am-n">{n:02d}</span><b>{html.escape(c["titolo"])}</b>'
                      f'<span class="am-q">{html.escape(c["testo"])}</span></a></li>')
-    sub, vai = (("Cercare il peso.", "Entra in A modo mio") if lang == "it" else ("Looking for weight.", "Enter My way"))
+    sub, vai = (("Cercare il peso.", "Tutti i film") if lang == "it" else ("Looking for weight.", "All films"))
     return (f'<section class="amodo" id="a-modo-mio"><h2>{MODO[lang]}.</h2><p class="am-s">{sub}</p>'
             f'<ol>{"".join(tiles)}</ol><p class="am-all"><a href="{page["path"]}">{vai} →</a></p></section>')
 
@@ -418,8 +418,8 @@ def write_sitemap(groups):
 # Stanno QUI e non a mano nelle pagine: il sync dei reel rigenera tutto (il 10/10 le aveva cancellate).
 VIVO_HEAD = "<script>(function(){var L=['rosso','blu','giallo','arancio'],p=null;try{p=localStorage.getItem('luce')}catch(e){}var c=L.filter(function(x){return x!==p});var s=c[Math.floor(Math.random()*c.length)];document.documentElement.setAttribute('data-luce',s);try{localStorage.setItem('luce',s)}catch(e){}})();</script>" + '\n<link rel="stylesheet" href="/assets/vivo.css">'
 VIVO_BODY = '<!-- Cloudflare Web Analytics --><script defer src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "58b944eb6fc94ecb8296d9cb5182b782"}\'></script><!-- End Cloudflare Web Analytics -->' + '\n<script src="/assets/vivo.js" defer></script>'
-CORRIDOIO = {"it": '<section class="corr" aria-label="le stanze"><p class="corr-t">le stanze</p><div class="corr-g"><a class="st st-film" href="/it/webuild-caso-studio.html"><b>Film</b><span>documentari e film lunghi</span></a><a class="st st-commercial" href="/it/videos.html#commercial"><b>Commercial</b><span>spot e campagne</span></a><a class="st st-fashion" href="/it/fashion-film.html"><b>Fashion</b><span>moda e lusso</span></a><a class="st st-corporate" href="/it/video-aziendali-da-archivio.html"><b>Corporate</b><span>film dall\'archivio delle aziende</span></a><a class="st st-emotional" href="/it/mestiere.html"><b>Emotional</b><span>aziende storiche, mani, anniversari</span></a><a class="st st-ai" href="/it/a-modo-mio.html"><b>AI</b><span>film, a modo mio</span></a></div></section>',
-             "en": '<section class="corr" aria-label="the rooms"><p class="corr-t">the rooms</p><div class="corr-g"><a class="st st-film" href="/webuild-case-study.html"><b>Film</b><span>documentaries and long films</span></a><a class="st st-commercial" href="/videos.html#commercial"><b>Commercial</b><span>spots and campaigns</span></a><a class="st st-fashion" href="/fashion-films.html"><b>Fashion</b><span>fashion and luxury</span></a><a class="st st-corporate" href="/corporate-films-from-existing-footage.html"><b>Corporate</b><span>films from a company\'s archive</span></a><a class="st st-emotional" href="/emotional-films.html"><b>Emotional</b><span>heritage companies, hands, anniversaries</span></a><a class="st st-ai" href="/my-way.html"><b>AI</b><span>films, my way</span></a></div></section>'}
+CORRIDOIO = {"it": '<section class="corr" id="film" aria-label="il lavoro"><h2 class="corr-h">Il lavoro.</h2><div class="rl-g"><button class="rl" type="button" data-src="/il-peso-webuild-it.mp4"><video muted loop playsinline preload="none" poster="/il-peso-webuild.jpg"></video><span class="rl-t"><b>Il peso</b><i>Webuild · film</i></span></button><button class="rl" type="button" data-src="/il-peso-moda-it.mp4"><video muted loop playsinline preload="none" poster="/il-peso-moda.jpg"></video><span class="rl-t"><b>Il peso</b><i>moda · fashion film</i></span></button><button class="rl" type="button" data-src="/ai-reel-2026.mp4" poster="/ai-reel-2026.jpg"><video muted loop playsinline preload="none"></video><span class="rl-t"><b>A modo mio</b><i>film AI</i></span></button><button class="rl" type="button" data-src="/showreel-2026.mp4"><video muted loop playsinline preload="none" poster="/showreel-2026.jpg"></video><span class="rl-t"><b>Il mio mondo</b><i>spot e brand film</i></span></button></div><p class="am-all"><a href="/it/videos.html">Tutti i film →</a></p></section>',
+             "en": '<section class="corr" id="film" aria-label="the work"><p class="corr-t">the work</p><div class="rl-g"><button class="rl" type="button" data-src="/il-peso-webuild-en.mp4"><video muted loop playsinline preload="none" poster="/il-peso-webuild.jpg"></video><span class="rl-t"><b>The weight</b><i>Webuild · film</i></span></button><button class="rl" type="button" data-src="/il-peso-moda-en.mp4"><video muted loop playsinline preload="none" poster="/il-peso-moda.jpg"></video><span class="rl-t"><b>The weight</b><i>fashion film</i></span></button><button class="rl" type="button" data-src="/ai-reel-2026.mp4" poster="/ai-reel-2026.jpg"><video muted loop playsinline preload="none"></video><span class="rl-t"><b>My way</b><i>AI films</i></span></button><button class="rl" type="button" data-src="/showreel-2026.mp4"><video muted loop playsinline preload="none" poster="/showreel-2026.jpg"></video><span class="rl-t"><b>My world</b><i>spots and brand films</i></span></button></div><p class="am-all"><a href="/videos.html">All films →</a></p></section>'}
 EMOTIONAL = {"it": "/it/mestiere.html"}
 
 
@@ -514,7 +514,7 @@ def render_home_new(lang: str, base: str, robots: str) -> str:
         "nav_room": "Stanza" if lang == "it" else "Room", "home_href": "/it/" if lang == "it" else "/", "room_href": "/stanza/" if lang == "it" else "/room/",
         "h1": t["h1"], "sub": t["sub"], "role": t["role"], "scroll": t["scroll"],
         "nworks": f"{len(H.WORKS):02d}", "frames": "\n".join(frames), "prev": t["prev"], "next": t["next"], "cta_h": t["cta_h"], "cta_mail": t["cta_mail"],
-        "facts": facts, "links": links, "tac_h": t["tac_h"], "tac_href": t["tac_all"][1], "tac_all": t["tac_all"][0], "tac_room": t["tac_room"],
+        "facts": facts, "links": links, "tac_h": t["tac_h"], "tac_href": t["tac_all"][1], "tac_all": t["tac_all"][0], "tac_room": t["tac_room"], "st_h": t["st_h"], "st_p": t["st_p"], "st_p2": t["st_p2"], "st_p3": t["st_p3"], "st_cta": t["st_cta"],
         "who_h": t["who_h"], "bio": t["bio"], "clients_label": t["clients_label"], "brands": H.BRANDS, "agencies": t["agencies"],
         "book": t["book"], "ask": t["ask"],
         "nav_gioco": '<a href="/it/girato-o-no.html">Gioca</a>' if lang == "it" else "",
